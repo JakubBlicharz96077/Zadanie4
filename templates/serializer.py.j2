@@ -1,0 +1,38 @@
+import struct
+
+
+class {{ name }}Serializer:
+    @staticmethod
+    def serialize(data):
+        result = b""
+
+        {% for field in fields %}
+        {% if field.type == "int" %}
+        result += struct.pack("!i", data["{{ field.name }}"])
+        {% elif field.type == "string" %}
+        encoded_{{ field.name }} = data["{{ field.name }}"].encode("utf-8")
+        result += struct.pack("!i", len(encoded_{{ field.name }}))
+        result += encoded_{{ field.name }}
+        {% endif %}
+        {% endfor %}
+
+        return result
+
+    @staticmethod
+    def deserialize(binary_data):
+        offset = 0
+        data = {}
+
+        {% for field in fields %}
+        {% if field.type == "int" %}
+        data["{{ field.name }}"] = struct.unpack_from("!i", binary_data, offset)[0]
+        offset += 4
+        {% elif field.type == "string" %}
+        length_{{ field.name }} = struct.unpack_from("!i", binary_data, offset)[0]
+        offset += 4
+        data["{{ field.name }}"] = binary_data[offset:offset + length_{{ field.name }}].decode("utf-8")
+        offset += length_{{ field.name }}
+        {% endif %}
+        {% endfor %}
+
+        return data

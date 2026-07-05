@@ -1,0 +1,21 @@
+{
+  "name": "DaneUzytkownika",
+  "fields": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "wiek",
+      "type": "int"
+    },
+    {
+      "name": "imie",
+      "type": "string"
+    },
+    {
+      "name": "email",
+      "type": "string"
+    }
+  ]
+}
